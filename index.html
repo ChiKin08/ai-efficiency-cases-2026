@@ -342,6 +342,39 @@
     .check-item h4 { margin: 0 0 6px; font-size: 14px; }
     .check-item p { margin: 0; color: var(--muted); font-size: 11px; }
 
+    .real-intro { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 18px; padding: 16px 20px; border: 1px solid #b9d2c6; background: var(--teal-soft); }
+    .real-intro p { margin: 0; font-size: 13px; }
+    .real-intro span { flex: 0 0 auto; font: 700 12px var(--mono); color: var(--teal); }
+    .real-tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid var(--ink); overflow-x: auto; }
+    .real-tab { flex: 1 0 180px; padding: 14px 18px; border: 0; border-right: 1px solid var(--line); background: rgba(255,253,248,.6); color: var(--muted); text-align: left; cursor: pointer; }
+    .real-tab b { display: block; color: var(--ink); font: 700 13px var(--mono); }
+    .real-tab span { font-size: 12px; }
+    .real-tab[aria-selected="true"] { background: var(--ink); color: #cad6d1; }
+    .real-tab[aria-selected="true"] b { color: #fff; }
+    .real-panel[hidden] { display: none; }
+    .real-case-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; margin-bottom: 16px; }
+    .real-case-head h4 { margin: 0 0 4px; font-size: 20px; }
+    .real-case-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .real-statebar { display: flex; flex: 0 0 auto; border: 1px solid var(--ink); }
+    .real-statebar button { padding: 8px 13px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; }
+    .real-statebar button + button { border-left: 1px solid var(--ink); }
+    .real-statebar button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .real-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .75fr); gap: 22px; align-items: start; }
+    .real-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+    .real-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .real-stage.is-before .real-hotspot { display: none; }
+    .real-hotspot { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--orange); color: #fff; box-shadow: 0 0 0 5px rgba(185,82,45,.24), 0 5px 12px rgba(0,0,0,.18); cursor: pointer; font: 800 14px var(--mono); transition: transform .18s, box-shadow .18s; }
+    .real-hotspot:hover, .real-hotspot.active { transform: translate(-50%,-50%) scale(1.16); box-shadow: 0 0 0 8px rgba(185,82,45,.25), 0 5px 12px rgba(0,0,0,.18); }
+    .real-caption { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .real-caption a { flex: 0 0 auto; font-weight: 700; }
+    .real-notes { display: grid; gap: 10px; }
+    .real-note { width: 100%; padding: 16px 16px 16px 52px; position: relative; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+    .real-note > b { position: absolute; left: 16px; top: 17px; color: var(--orange); font: 800 15px var(--mono); }
+    .real-note h5 { margin: 0 0 5px; font-size: 14px; }
+    .real-note p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .real-note.active { border-color: var(--orange); background: var(--orange-soft); }
+    .real-method { margin: 0 0 10px; padding: 12px 14px; border-left: 3px solid var(--teal); background: var(--teal-soft); font-size: 12px; }
+    .real-footnote { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
     .doc-link { display: inline-flex; margin-top: 18px; font-size: 13px; font-weight: 700; }
     .footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 80px; padding: 30px 0 48px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 12px; }
     .footer strong { color: var(--ink); }
@@ -356,6 +389,9 @@
       .estimate-card { grid-column: 1 / -1; }
       .flow { grid-template-columns: repeat(2, 1fr); }
       .sql-workbench { grid-template-columns: 1fr; }
+      .real-layout { grid-template-columns: 1fr; }
+      .real-notes { grid-template-columns: repeat(3, 1fr); }
+      .real-note { padding-left: 46px; }
       .checklist { grid-template-columns: repeat(3, 1fr); }
       .slide-frame { aspect-ratio: auto; }
     }
@@ -385,6 +421,10 @@
       .slide-frame { padding: 20px; min-height: 0; }
       .slide-charts { grid-template-columns: 1fr; }
       .slide-insight { grid-template-columns: 1fr; gap: 8px; }
+      .real-intro, .real-case-head, .real-caption { flex-direction: column; align-items: flex-start; }
+      .real-notes { grid-template-columns: 1fr; }
+      .real-tab { flex-basis: 150px; }
+      .real-hotspot { width: 29px; height: 29px; font-size: 12px; }
       .steps { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr 1fr; }
       .fact-strip, .demo-banner, .result-head { align-items: flex-start; flex-direction: column; }
@@ -416,6 +456,13 @@
       pre { max-height: none; white-space: pre-wrap; word-break: break-word; }
       .code-card { background: white; color: black; }
       .code-head, .code-note { color: #333; border-color: #aaa; }
+      .real-tabs, .real-statebar, .real-hotspot { display: none !important; }
+      .real-panel[hidden] { display: block !important; }
+      .real-panel { break-before: page; }
+      .real-layout { grid-template-columns: 1fr; }
+      .real-notes { grid-template-columns: repeat(3, 1fr); }
+      .real-stage { box-shadow: none; }
+      .real-case-head { break-after: avoid; }
       .footer { margin-top: 10mm; }
     }
   </style>
@@ -463,7 +510,7 @@
 
       <aside class="notice" aria-label="数据说明">
         <strong>DATA NOTE / 数据说明</strong>
-        <p>交付规模、历史需求、SQL 节选与校验记录来自已有材料；报告图表和 SQL 结果表均为<strong>模拟演示</strong>；耗时及 75% 提效为<strong>单次估算、非实测</strong>，不代表年度总收益或真实 BI 查询结果。</p>
+        <p>交付规模、历史需求、SQL 节选与校验记录来自已有材料；重绘示意图和 SQL 结果表为<strong>模拟演示</strong>；真实 PPT 实例保留原版式，<strong>经营数字已脱敏</strong>；耗时及 75% 提效为<strong>单次估算、非实测</strong>，不代表年度总收益或真实 BI 查询结果。</p>
       </aside>
 
       <!-- 案例一 -->
@@ -583,6 +630,73 @@
             </div>
             <p class="slide-footnote">注：本页全部数值与结论仅用于展示报告更新效果，不构成实际业务判断。</p>
           </div>
+        </section>
+
+        <section class="section" aria-labelledby="real-pages-title" id="real-pages">
+          <div class="section-heading"><span class="section-no">04B / REAL PAGES</span><h3 id="real-pages-title">真实 PPT 实例：AI 到底改了哪里？</h3><span class="tag tag-fact">真实页面 · 数值脱敏</span></div>
+          <div class="real-intro"><p>以下图片来自实际双月报文件。点击页面上的 <strong>①②③</strong> 查看对应修改；切换“更新前 / 更新后”可对比版式与内容。</p><span>AI 辅助更新 · 人工复核</span></div>
+          <div class="real-tabs" role="tablist" aria-label="真实PPT页面实例">
+            <button class="real-tab" id="real-tab-p03" type="button" role="tab" aria-selected="true" aria-controls="real-p03" data-real-tab="p03"><b>P03 / 普通图表</b><span>月份、柱值与数据源</span></button>
+            <button class="real-tab" id="real-tab-p17" type="button" role="tab" aria-selected="false" aria-controls="real-p17" data-real-tab="p17" tabindex="-1"><b>P17 / 留存曲线</b><span>批次滚动与空值</span></button>
+            <button class="real-tab" id="real-tab-p14" type="button" role="tab" aria-selected="false" aria-controls="real-p14" data-real-tab="p14" tabindex="-1"><b>P14 / 表格纠错</b><span>逐格比对与格式保留</span></button>
+            <button class="real-tab" id="real-tab-p24" type="button" role="tab" aria-selected="false" aria-controls="real-p24" data-real-tab="p24" tabindex="-1"><b>P24 / 趋势文字</b><span>草稿、核对与落盘</span></button>
+          </div>
+
+          <article class="real-panel" id="real-p03" role="tabpanel" aria-labelledby="real-tab-p03" data-real-panel="p03" data-before-caption="更新前｜2026年7—8月期（跨期对比）" data-after-caption="更新后｜2026年9—10月期最终版" data-alt="双月报第3页，新增留存柱状图与折线组合图，经营数值已脱敏">
+            <div class="real-case-head"><div><h4>P3｜用户新增留存情况</h4><p>跨期实例：7—8 月期 → 9—10 月期；图表类别、数值和标签随本期 Excel 更新。</p></div><div class="real-statebar" role="group" aria-label="P3前后版本切换"><button type="button" data-real-state="before" aria-pressed="false">更新前</button><button type="button" data-real-state="after" aria-pressed="true">更新后</button></div></div>
+            <div class="real-layout">
+              <div><div class="real-stage"><img src="assets/report-slides/p03-after.webp" data-before="assets/report-slides/p03-before.webp" data-after="assets/report-slides/p03-after.webp" alt="双月报第3页更新后，新增留存组合图，经营数值已脱敏" width="1600" height="900" loading="eager">
+                <button class="real-hotspot" style="--x:44%;--y:88%" data-note="1" aria-label="P3标注1：月份窗口">1</button><button class="real-hotspot" style="--x:26%;--y:65%" data-note="2" aria-label="P3标注2：柱值与标签">2</button><button class="real-hotspot" style="--x:68%;--y:52%" data-note="3" aria-label="P3标注3：内嵌数据源">3</button>
+              </div><div class="real-caption"><span class="real-state-caption">更新后｜2026年9—10月期最终版</span><a href="assets/report-slides/p03-after.webp" target="_blank" rel="noopener">查看脱敏大图 ↗</a></div></div>
+              <div><p class="real-method">处理方法：先建立“Sheet → 页面 → 图表”映射，再更新图表缓存和内嵌工作簿，最后回读校验。</p><div class="real-notes">
+                <div class="real-note" role="button" tabindex="0" data-note="1"><b>01</b><h5>月份窗口怎么换</h5><p>AI 按 Excel 最新完整月重排类别轴，只更新 `c:cat` 等数据节点，不改颜色、坐标轴和图表样式。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="2"><b>02</b><h5>柱值与标签如何同步</h5><p>同步写入 `c:val` 与标签缓存，避免柱子已经更新、图上标签却仍停留在上期。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="3"><b>03</b><h5>“编辑数据”为何也是新值</h5><p>缓存更新后反向写入内嵌 Excel，并同步公式区间和表头列名，防止编辑时把旧值写回去。</p></div>
+              </div></div>
+            </div><p class="real-footnote">口径说明：这是跨期数据更新对比；同期基础版与最终修复版的 P3 图表缓存一致，不能理解为同期再次改数。</p>
+          </article>
+
+          <article class="real-panel" id="real-p17" role="tabpanel" aria-labelledby="real-tab-p17" data-real-panel="p17" data-before-caption="更新前｜2026年7—8月期（跨期对比）" data-after-caption="更新后｜2026年9—10月期最终版" data-alt="双月报第17页，多条留存批次曲线，经营数值已脱敏" hidden>
+            <div class="real-case-head"><div><h4>P17｜手机 App 与小程序留存曲线</h4><p>跨期实例：留存批次随报告期滚动，新批次尚未产生的留存点保持为空。</p></div><div class="real-statebar" role="group" aria-label="P17前后版本切换"><button type="button" data-real-state="before" aria-pressed="false">更新前</button><button type="button" data-real-state="after" aria-pressed="true">更新后</button></div></div>
+            <div class="real-layout">
+              <div><div class="real-stage"><img src="assets/report-slides/p17-after.webp" data-before="assets/report-slides/p17-before.webp" data-after="assets/report-slides/p17-after.webp" alt="双月报第17页更新后，留存批次曲线，经营数值已脱敏" width="1600" height="900" loading="lazy">
+                <button class="real-hotspot" style="--x:38%;--y:54%" data-note="1" aria-label="P17标注1：批次滚动">1</button><button class="real-hotspot" style="--x:75%;--y:70%" data-note="2" aria-label="P17标注2：未到期留空">2</button><button class="real-hotspot" style="--x:19%;--y:23%" data-note="3" aria-label="P17标注3：趋势文字">3</button>
+              </div><div class="real-caption"><span class="real-state-caption">更新后｜2026年9—10月期最终版</span><a href="assets/report-slides/p17-after.webp" target="_blank" rel="noopener">查看脱敏大图 ↗</a></div></div>
+              <div><p class="real-method">处理方法：保留原系列格式节点，仅平移批次名称并更新数值；未到期点不参与文字结论。</p><div class="real-notes">
+                <div class="real-note" role="button" tabindex="0" data-note="1"><b>01</b><h5>留存批次如何滚动</h5><p>将系列从上一期窗口平移为本期批次，保留每条线的颜色、标记、顺序和原有格式。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="2"><b>02</b><h5>为什么未到期不能填 0</h5><p>最新批次尚未产生的留存点保留为空。AI 区分“未到期”和“0”，避免制造不存在的留存回落。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="3"><b>03</b><h5>趋势文字如何联动</h5><p>最终版补充“次月降幅收窄、次次月转降”等描述；依据已更新图表起草，人工核对后写入。</p></div>
+              </div></div>
+            </div><p class="real-footnote">口径说明：这是跨期批次更新对比；同期基础版与最终修复版的 P17 图表缓存一致，最终版主要补充趋势描述。</p>
+          </article>
+
+          <article class="real-panel" id="real-p14" role="tabpanel" aria-labelledby="real-tab-p14" data-real-panel="p14" data-before-caption="修复前｜本期基础版" data-after-caption="修复后｜本期最终修复版" data-alt="双月报第14页，人均活跃次数七行十三列表格，经营数值已脱敏" hidden>
+            <div class="real-case-head"><div><h4>P14｜人均活跃次数表格纠错</h4><p>同期实例：基础版 → 最终修复版；通过逐格回读定位并修正 5 行真实差异。</p></div><div class="real-statebar" role="group" aria-label="P14前后版本切换"><button type="button" data-real-state="before" aria-pressed="false">修复前</button><button type="button" data-real-state="after" aria-pressed="true">修复后</button></div></div>
+            <div class="real-layout">
+              <div><div class="real-stage"><img src="assets/report-slides/p14-after.webp" data-before="assets/report-slides/p14-before.webp" data-after="assets/report-slides/p14-after.webp" alt="双月报第14页修复后，人均活跃次数表格，经营数值已脱敏" width="1600" height="900" loading="lazy">
+                <button class="real-hotspot" style="--x:26%;--y:86%" data-note="1" aria-label="P14标注1：逐格定位">1</button><button class="real-hotspot" style="--x:65%;--y:86%" data-note="2" aria-label="P14标注2：按源表纠错">2</button><button class="real-hotspot" style="--x:86%;--y:91%" data-note="3" aria-label="P14标注3：箭头与格式">3</button>
+              </div><div class="real-caption"><span class="real-state-caption">修复后｜本期最终修复版</span><a href="assets/report-slides/p14-after.webp" target="_blank" rel="noopener">查看脱敏大图 ↗</a></div></div>
+              <div><p class="real-method">处理方法：同模板逐格回读 → 与 Excel 源表核对 → 只改目标单元格 → 再检查方向、颜色和格式。</p><div class="real-notes">
+                <div class="real-note" role="button" tabindex="0" data-note="1"><b>01</b><h5>先定位真实差异</h5><p>对两版 7×13 表格逐格回读，实测定位 5 行差异，而不是不做检查就整表覆盖。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="2"><b>02</b><h5>按源表进行纠错</h5><p>按 Excel 源表修正 9 月及 10 月相关数值与环比；表头、日期和行列结构不变，具体数字已脱敏。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="3"><b>03</b><h5>同时校验箭头和格式</h5><p>除数值外，还核对上升/下降方向、红绿颜色、小数位、行高和列宽，避免只改数字不改含义。</p></div>
+              </div></div>
+            </div><p class="real-footnote">口径说明：这是同期基础版到最终修复版的真实纠错实例；5 行差异来自两版文件回读记录。</p>
+          </article>
+
+          <article class="real-panel" id="real-p24" role="tabpanel" aria-labelledby="real-tab-p24" data-real-panel="p24" data-before-caption="修改前｜本期基础版，只有基础描述" data-after-caption="修改后｜最终版，补充趋势判断" data-alt="双月报第24页，功能用户图表与趋势分析文字，经营数值已脱敏" hidden>
+            <div class="real-case-head"><div><h4>P24｜从“罗列数字”到“结论先行”</h4><p>同期实例：AI 起草趋势补语，附上数字来源，经人工确认后写入原段落。</p></div><div class="real-statebar" role="group" aria-label="P24前后版本切换"><button type="button" data-real-state="before" aria-pressed="false">修改前</button><button type="button" data-real-state="after" aria-pressed="true">修改后</button></div></div>
+            <div class="real-layout">
+              <div><div class="real-stage"><img src="assets/report-slides/p24-after.webp" data-before="assets/report-slides/p24-before.webp" data-after="assets/report-slides/p24-after.webp" alt="双月报第24页修改后，功能用户图表与趋势文字，经营数值已脱敏" width="1600" height="900" loading="lazy">
+                <button class="real-hotspot" style="--x:72%;--y:19%" data-note="1" aria-label="P24标注1：由降转升">1</button><button class="real-hotspot" style="--x:13%;--y:28%" data-note="2" aria-label="P24标注2：降幅收窄">2</button><button class="real-hotspot" style="--x:86%;--y:45%" data-note="3" aria-label="P24标注3：图表文字同源">3</button>
+              </div><div class="real-caption"><span class="real-state-caption">修改后｜最终版，补充趋势判断</span><a href="assets/report-slides/p24-after.webp" target="_blank" rel="noopener">查看脱敏大图 ↗</a></div></div>
+              <div><p class="real-method">处理方法：图表先更新并校验 → AI 生成文字草稿 → 提供“指标—数值—来源”核对表 → 人工确认后落盘。</p><div class="real-notes">
+                <div class="real-note" role="button" tabindex="0" data-note="1"><b>01</b><h5>补充“由降转升”</h5><p>最终版增加“功能用户规模占比由降转升”，让页面从单纯罗列数字升级为结论先行。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="2"><b>02</b><h5>补充“降幅均收窄”</h5><p>第二段新增“功能模块与行为降幅均收窄”。AI 负责起草和找来源，人负责确认措辞是否符合业务。</p></div>
+                <div class="real-note" role="button" tabindex="0" data-note="3"><b>03</b><h5>保持图表与文字同源</h5><p>先完成图表缓存与内嵌工作簿同步，再按图表数值生成文字，减少图文不同期。</p></div>
+              </div></div>
+            </div><p class="real-footnote">口径说明：这是同期文字增强实例；AI 不自行编造结论，未产生或缺失的数据不进入文字。</p>
+          </article>
         </section>
 
         <section class="section" aria-labelledby="report-quality">
@@ -782,13 +896,13 @@ order by 1;</code></pre>
 
     <footer class="footer">
       <div><strong>2026 年度 AI 提效案例集</strong><br>案例文档与展示页 · 2026.12.15</div>
-      <div>事实记录 / 模拟演示 / 提效估算已分别标识<br>本页为单文件离线版本，无外部数据请求</div>
+      <div>事实记录 / 模拟演示 / 提效估算已分别标识<br>HTML + 本地图片资源，无外部网络依赖；真实 PPT 图片已脱敏</div>
     </footer>
   </div>
 
   <script>
     (() => {
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const tabs = Array.from(document.querySelectorAll('.case-switch [role="tab"]'));
       const panels = Array.from(document.querySelectorAll('.case-panel'));
       const expandBtn = document.getElementById('expandBtn');
       let activeCase = location.hash === '#case-sql' ? 'case-sql' : 'case-report';
@@ -876,6 +990,70 @@ order by 1;</code></pre>
         mark.addEventListener('pointerleave', () => hideChartTip(mark));
         mark.addEventListener('focus', () => showChartTip(mark));
         mark.addEventListener('blur', () => hideChartTip(mark));
+      });
+
+      const realTabs = Array.from(document.querySelectorAll('.real-tab'));
+      const realPanels = Array.from(document.querySelectorAll('[data-real-panel]'));
+
+      function activateRealPanel(key) {
+        realTabs.forEach(tab => {
+          const selected = tab.dataset.realTab === key;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        realPanels.forEach(panel => { panel.hidden = panel.dataset.realPanel !== key; });
+      }
+
+      realTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateRealPanel(tab.dataset.realTab));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % realTabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + realTabs.length) % realTabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = realTabs.length - 1;
+          realTabs[next].focus();
+          activateRealPanel(realTabs[next].dataset.realTab);
+        });
+      });
+
+      realPanels.forEach(panel => {
+        const image = panel.querySelector('.real-stage img');
+        const stage = panel.querySelector('.real-stage');
+        const largeLink = panel.querySelector('.real-caption a');
+        const stateButtons = Array.from(panel.querySelectorAll('[data-real-state]'));
+
+        function setRealState(state) {
+          const source = state === 'before' ? image.dataset.before : image.dataset.after;
+          image.src = source;
+          image.alt = panel.dataset.alt + (state === 'before' ? '，更新前' : '，更新后');
+          largeLink.href = source;
+          stage.classList.toggle('is-before', state === 'before');
+          panel.querySelector('.real-state-caption').textContent = state === 'before' ? panel.dataset.beforeCaption : panel.dataset.afterCaption;
+          stateButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.realState === state)));
+          panel.querySelectorAll('.real-note, .real-hotspot').forEach(item => item.classList.remove('active'));
+        }
+
+        stateButtons.forEach(button => button.addEventListener('click', () => setRealState(button.dataset.realState)));
+
+        function activateNote(note) {
+          panel.querySelectorAll('.real-note, .real-hotspot').forEach(item => {
+            item.classList.toggle('active', item.dataset.note === note);
+          });
+        }
+
+        panel.querySelectorAll('.real-note, .real-hotspot').forEach(item => {
+          item.addEventListener('click', () => activateNote(item.dataset.note));
+          item.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              activateNote(item.dataset.note);
+            }
+          });
+        });
+        setRealState('after');
       });
 
       const copyBtn = document.getElementById('copySqlBtn');
