@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026 年度 AI 使用提效案例：双月报 PPT 智能更新与 Hive SQL 智能辅写。">
+  <title>2026 年度 AI 提效案例集</title>
+  <style>
+    :root {
+      --paper: #f2f0e9;
+      --surface: #fffdf8;
+      --ink: #152c2d;
+      --muted: #647170;
+      --line: #d4dbd5;
+      --teal: #096e68;
+      --teal-soft: #dcebe4;
+      --orange: #b9522d;
+      --orange-soft: #f3e1d5;
+      --good: #287054;
+      --shadow: 0 20px 50px rgba(21, 44, 45, .10);
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(21, 44, 45, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 44, 45, .035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: var(--teal); text-underline-offset: 4px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #e69842;
+      outline-offset: 4px;
+    }
+    .shell { width: min(1400px, calc(100% - 64px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow {
+      margin: 0 0 12px;
+      font: 700 12px/1.4 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; font-weight: 800; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: var(--ink);
+      color: var(--surface);
+      font: 800 18px var(--mono);
+      letter-spacing: -.08em;
+    }
+    .brand small { display: block; color: var(--muted); font: 11px var(--mono); letter-spacing: .13em; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: 9px 16px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .18s, color .18s, transform .18s;
+    }
+    .btn:hover { background: var(--ink); color: var(--surface); transform: translateY(-2px); }
+    .btn-solid { background: var(--ink); color: var(--surface); }
+    .btn-solid:hover { background: var(--teal); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(260px, .55fr);
+      gap: 64px;
+      padding: 72px 0 56px;
+      align-items: end;
+    }
+    .hero h1 {
+      max-width: 900px;
+      margin: 0;
+      font-family: "SimHei", "Microsoft YaHei UI", sans-serif;
+      font-size: clamp(42px, 6.3vw, 88px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero-copy { max-width: 680px; margin: 28px 0 0; color: var(--muted); font-size: 17px; }
+    .hero-aside { border-left: 1px solid var(--ink); padding-left: 30px; }
+    .hero-number { font: 500 clamp(76px, 10vw, 140px)/.9 var(--mono); letter-spacing: -.12em; }
+    .hero-aside p { margin: 24px 0 0; color: var(--muted); }
+    .hero-aside strong { color: var(--ink); }
+
+    .case-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 200px;
+      padding: 26px 28px;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, .88);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .case-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 5px;
+      background: var(--teal);
+      transition: width .25s;
+    }
+    .case-card:first-child::after { background: var(--orange); }
+    .case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .case-card[aria-selected="true"] { border-color: var(--ink); box-shadow: var(--shadow); }
+    .case-card[aria-selected="true"]::after { width: 100%; }
+    .case-card-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .case-index { font: 700 14px var(--mono); color: var(--muted); }
+    .case-type { font-size: 12px; padding: 3px 9px; background: var(--teal-soft); color: var(--teal); }
+    .case-card:first-child .case-type { background: var(--orange-soft); color: #8c3c20; }
+    .case-card h2 { margin: 24px 0 9px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; }
+    .case-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .case-arrow { position: absolute; right: 26px; bottom: 20px; font: 28px var(--mono); }
+
+    .notice {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      padding: 16px 20px;
+      border: 1px solid #c8b77b;
+      background: #fff8dc;
+      font-size: 13px;
+    }
+    .notice strong { flex: 0 0 auto; font-family: var(--mono); }
+    .notice p { margin: 0; }
+
+    .case-panel { animation: reveal .4s ease both; scroll-margin-top: 24px; }
+    .case-panel[hidden] { display: none; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .panel-head {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 26px;
+      align-items: start;
+      padding: 34px 0 42px;
+      border-top: 5px solid var(--orange);
+    }
+    #case-sql .panel-head { border-top-color: var(--teal); }
+    .panel-no { font: 700 58px/1 var(--mono); color: var(--orange); }
+    #case-sql .panel-no { color: var(--teal); }
+    .panel-head h2 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 48px); line-height: 1.2; letter-spacing: -.03em; }
+    .panel-head p { margin: 0; max-width: 800px; color: var(--muted); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .tag::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+    .tag-fact { color: var(--good); }
+    .tag-demo { color: #8a5b12; }
+    .tag-estimate { color: #8c3c20; }
+
+    .section { margin: 0 0 64px; scroll-margin-top: 20px; }
+    .section-heading { display: flex; gap: 18px; align-items: baseline; margin-bottom: 24px; }
+    .section-no { color: var(--muted); font: 700 13px var(--mono); }
+    .section-heading h3 { margin: 0; font-size: 25px; letter-spacing: -.02em; }
+    .section-heading p { margin: 0 0 0 auto; color: var(--muted); font-size: 13px; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--surface); }
+    .metric { min-height: 160px; padding: 24px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin: 14px 0 8px; font: 600 clamp(38px, 4vw, 58px)/1 var(--mono); letter-spacing: -.07em; }
+    .metric-value small { font-size: 15px; letter-spacing: 0; }
+    .metric-note { color: var(--muted); font-size: 12px; }
+    .fact-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--teal-soft);
+      border: 1px solid #bdd5c8;
+      border-top: 0;
+      font-size: 14px;
+    }
+    .fact-strip strong { font-family: var(--mono); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 18px; }
+    .compare-card { padding: 26px; border: 1px solid var(--line); background: var(--surface); }
+    .compare-card h4 { margin: 0 0 18px; font-size: 19px; }
+    .compare-card ul { margin: 0; padding: 0; list-style: none; }
+    .compare-card li { padding: 10px 0 10px 20px; border-top: 1px solid var(--line); position: relative; font-size: 14px; }
+    .compare-card li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+    .compare-card.after li::before { content: "✓"; color: var(--good); }
+    .estimate-card { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .estimate-card .eyebrow { color: #a8d4c7; }
+    .estimate-time { font: 600 28px var(--mono); margin: 24px 0 4px; }
+    .estimate-delta { font: 600 70px/1.1 var(--mono); color: #f3b47f; letter-spacing: -.08em; }
+    .estimate-card p { color: #cad6d1; font-size: 13px; }
+    .estimate-card .formula { border-top: 1px solid #49605e; padding-top: 16px; font-family: var(--mono); }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
+    .flow-step { min-height: 150px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,253,248,.72); }
+    .flow-step b { display: block; margin-bottom: 12px; color: var(--orange); font: 700 13px var(--mono); }
+    #case-sql .flow-step b { color: var(--teal); }
+    .flow-step h4 { margin: 0 0 8px; font-size: 16px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .demo-banner { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .demo-banner p { margin: 0; color: var(--muted); font-size: 13px; }
+    .slide-frame {
+      padding: 28px 32px 22px;
+      background: #fff;
+      border: 1px solid #d9dcd5;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 8.6;
+      min-height: 430px;
+    }
+    .slide-top { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 3px solid var(--ink); padding-bottom: 13px; }
+    .slide-title small { display: block; font: 11px var(--mono); color: var(--muted); letter-spacing: .12em; }
+    .slide-title h4 { margin: 4px 0 0; font-size: 21px; }
+    .slide-period { font: 12px var(--mono); color: var(--muted); }
+    .slide-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 18px; }
+    .slide-insight { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 22px; margin-top: 24px; padding: 18px 0 12px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .slide-insight strong { font-size: 13px; }
+    .slide-insight p { margin: 0; color: var(--muted); font-size: 12px; }
+    .slide-footnote { margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+    .chart-card { min-width: 0; }
+    .chart-card h5 { margin: 0; font-size: 14px; }
+    .chart-card > p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .chart-wrap { position: relative; }
+    .chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart text { fill: var(--muted); font: 11px var(--sans); }
+    .chart .tick { font-family: var(--mono); font-size: 10px; }
+    .chart .gridline, .chart .axis { stroke: #e1e5df; stroke-width: 1; }
+    .chart .line { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .chart .area { fill: var(--orange); opacity: .09; }
+    .chart .dot { fill: var(--orange); stroke: #fff; stroke-width: 2; }
+    .chart .bar-mark { fill: var(--teal); }
+    .chart .hit { fill: transparent; cursor: crosshair; }
+    .chart .crosshair { stroke: #8a9690; stroke-width: 1; pointer-events: none; }
+    .chart .point:focus .dot, .chart .point:hover .dot { r: 6; }
+    .chart .bar:focus .bar-mark, .chart .bar:hover .bar-mark { fill: #0b8580; }
+    .chart-tooltip {
+      position: absolute;
+      z-index: 4;
+      min-width: 120px;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      pointer-events: none;
+      transform: translate(-50%, -110%);
+      box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+    .chart-tooltip[hidden] { display: none; }
+    .chart-tooltip strong { display: block; font: 700 16px var(--mono); }
+    .chart-tooltip span { color: #cad6d1; }
+    details.data-table { margin-top: 12px; font-size: 12px; }
+    details.data-table summary { cursor: pointer; color: var(--teal); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; font-weight: 700; background: rgba(255,253,248,.65); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+    .mini-table td, .mini-table th { padding: 6px 10px; }
+
+    .quality-table { background: var(--surface); border: 1px solid var(--line); }
+    .quality-table table { min-width: 720px; }
+    .pass { color: var(--good); font-weight: 700; white-space: nowrap; }
+    .pass::before { content: "✓ "; }
+
+    .steps { counter-reset: item; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { position: relative; padding: 22px 20px 20px 60px; border-top: 1px solid var(--ink); background: rgba(255,253,248,.65); }
+    .step::before {
+      counter-increment: item;
+      content: counter(item, decimal-leading-zero);
+      position: absolute;
+      left: 18px;
+      top: 22px;
+      color: var(--teal);
+      font: 700 14px var(--mono);
+    }
+    .step h4 { margin: 0 0 8px; font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .sql-workbench { display: grid; grid-template-columns: .82fr 1.18fr; gap: 20px; align-items: stretch; }
+    .request-card { padding: 26px; border: 1px solid var(--line); background: var(--surface); }
+    .request-card blockquote { margin: 22px 0; padding: 20px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 20px; font-weight: 800; line-height: 1.55; }
+    .request-card dl { margin: 0; }
+    .request-card dt { float: left; clear: left; width: 76px; color: var(--muted); font-size: 12px; }
+    .request-card dd { margin: 0 0 9px 86px; font-size: 12px; }
+    .source { display: block; margin-top: 18px; color: var(--muted); font: 11px/1.6 var(--mono); word-break: break-all; }
+    .code-card { min-width: 0; background: #122728; color: #dbe7df; border: 1px solid #122728; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #3a4e4b; }
+    .code-head span { font: 12px var(--mono); color: #a8bcb2; }
+    .copy-btn { border: 1px solid #71847c; background: transparent; color: #e7eee9; padding: 5px 10px; cursor: pointer; font-size: 11px; }
+    .copy-btn:hover { background: #29413e; }
+    pre { margin: 0; padding: 20px; overflow: auto; max-height: 520px; font: 12px/1.7 var(--mono); tab-size: 2; }
+    code { font-family: var(--mono); }
+    .code-note { margin: 0; padding: 10px 16px; border-top: 1px solid #3a4e4b; color: #a8bcb2; font-size: 11px; }
+
+    .result-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .result-head h4 { margin: 0; }
+    .result-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .result-table { background: var(--surface); border: 1px solid var(--line); }
+    .result-table table { min-width: 520px; }
+    .result-note { color: var(--muted); font-size: 12px; }
+    .checklist { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+    .check-item { padding: 18px; border: 1px solid var(--line); background: var(--surface); }
+    .check-item b { display: block; margin-bottom: 8px; color: var(--teal); font: 700 12px var(--mono); }
+    .check-item h4 { margin: 0 0 6px; font-size: 14px; }
+    .check-item p { margin: 0; color: var(--muted); font-size: 11px; }
+
+    .doc-link { display: inline-flex; margin-top: 18px; font-size: 13px; font-weight: 700; }
+    .footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 80px; padding: 30px 0 48px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 12px; }
+    .footer strong { color: var(--ink); }
+    .mobile-tabs { display: none; }
+
+    @media (max-width: 1050px) {
+      .hero { gap: 30px; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+      .estimate-card { grid-column: 1 / -1; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .sql-workbench { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: repeat(3, 1fr); }
+      .slide-frame { aspect-ratio: auto; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 32px, 1400px); }
+      .topbar { padding: 16px 0; align-items: flex-start; }
+      .brand small { display: none; }
+      .toolbar .btn { padding: 7px 10px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; padding: 48px 0 36px; }
+      .hero h1 { font-size: clamp(38px, 12vw, 62px); }
+      .hero-aside { display: flex; align-items: center; gap: 24px; border-left: 0; border-top: 1px solid var(--ink); padding: 22px 0 0; }
+      .hero-number { font-size: 72px; }
+      .hero-aside p { margin: 0; }
+      .case-switch { grid-template-columns: 1fr; }
+      .case-card { min-height: 170px; }
+      .notice { flex-direction: column; gap: 5px; }
+      .panel-head { grid-template-columns: 62px 1fr; gap: 15px; }
+      .panel-head > .tag { grid-column: 2; justify-self: start; }
+      .panel-no { font-size: 40px; }
+      .section { margin-bottom: 48px; }
+      .section-heading { flex-wrap: wrap; }
+      .section-heading p { width: 100%; margin-left: 0; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .estimate-card { grid-column: auto; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow-step { min-height: 160px; }
+      .slide-frame { padding: 20px; min-height: 0; }
+      .slide-charts { grid-template-columns: 1fr; }
+      .slide-insight { grid-template-columns: 1fr; gap: 8px; }
+      .steps { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr 1fr; }
+      .fact-strip, .demo-banner, .result-head { align-items: flex-start; flex-direction: column; }
+      .footer { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .metric-grid, .flow, .checklist { grid-template-columns: 1fr; }
+      .metric { border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric:last-child { border-bottom: 0; }
+      .hero-number { font-size: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; font-size: 10pt; }
+      .shell { width: 100%; }
+      .topbar, .case-switch, .notice, .copy-btn, details.data-table { display: none !important; }
+      .hero { padding: 10mm 0; grid-template-columns: 1fr 180px; }
+      .hero h1 { font-size: 38pt; }
+      .hero-number { font-size: 60pt; }
+      .case-panel[hidden] { display: block !important; }
+      .case-panel { animation: none; break-before: page; }
+      .panel-head { padding-top: 0; }
+      .section { break-inside: avoid; margin-bottom: 10mm; }
+      .compare-card, .metric-grid, .slide-frame, .request-card, .code-card, .step { break-inside: avoid; box-shadow: none; }
+      .slide-frame { min-height: 0; }
+      pre { max-height: none; white-space: pre-wrap; word-break: break-word; }
+      .code-card { background: white; color: black; }
+      .code-head, .code-note { color: #333; border-color: #aaa; }
+      .footer { margin-top: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>年度提效案例集<small>AI ENABLEMENT · 2026</small></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="expandBtn" type="button" aria-pressed="false">展开全部</button>
+        <button class="btn btn-solid" id="printBtn" type="button">打印 / 导出 PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Annual efficiency review · 2026</p>
+          <h1 id="page-title">把重复工作，<br>变成<span>可复用能力</span>。</h1>
+          <p class="hero-copy">从双月报的批量更新，到中文需求生成 Hive SQL：两个案例分别覆盖办公内容生产与数据分析研发，让个人经验成为可复用、可校验、可持续迭代的提效资产。</p>
+        </div>
+        <aside class="hero-aside" aria-label="案例数量">
+          <div class="hero-number">02</div>
+          <p><strong>两类场景</strong><br>一套“流程 + 规则 + 工具 + 校验”的沉淀方法</p>
+        </aside>
+      </section>
+
+      <nav class="case-switch" role="tablist" aria-label="提效案例切换">
+        <button class="case-card" id="tab-report" type="button" role="tab" aria-selected="true" aria-controls="case-report" data-case="case-report">
+          <div class="case-card-top"><span class="case-index">CASE / 01</span><span class="case-type">办公报告自动化</span></div>
+          <h2>双月报 PPT 智能更新</h2>
+          <p>46 个图表 · 22 页文本 · 2 张表格 · 六道校验</p>
+          <span class="case-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="case-card" id="tab-sql" type="button" role="tab" aria-selected="false" aria-controls="case-sql" data-case="case-sql" tabindex="-1">
+          <div class="case-card-top"><span class="case-index">CASE / 02</span><span class="case-type">数据分析研发提效</span></div>
+          <h2>中文需求转 Hive SQL</h2>
+          <p>固定知识库 · 标准需求槽位 · 真实 SQL 示例 · 五项自检</p>
+          <span class="case-arrow" aria-hidden="true">↗</span>
+        </button>
+      </nav>
+
+      <aside class="notice" aria-label="数据说明">
+        <strong>DATA NOTE / 数据说明</strong>
+        <p>交付规模、历史需求、SQL 节选与校验记录来自已有材料；报告图表和 SQL 结果表均为<strong>模拟演示</strong>；耗时及 75% 提效为<strong>单次估算、非实测</strong>，不代表年度总收益或真实 BI 查询结果。</p>
+      </aside>
+
+      <!-- 案例一 -->
+      <article class="case-panel" id="case-report" role="tabpanel" aria-labelledby="tab-report">
+        <header class="panel-head">
+          <div class="panel-no">01</div>
+          <div>
+            <p class="eyebrow">Office automation / PPT pipeline</p>
+            <h2>双月报 PPT 智能更新</h2>
+            <p>以上一期 PPT 为模板、本期 Excel 为唯一数据源，用固定技能完成图表、留存、内嵌工作簿、文本、表格和交付校验的全链路更新。</p>
+          </div>
+          <span class="tag tag-fact">真实交付 · 2026.11.19</span>
+        </header>
+
+        <section class="section" aria-labelledby="report-output">
+          <div class="section-heading"><span class="section-no">01 / OUTPUT</span><h3 id="report-output">一次更新，覆盖完整报告链路</h3><span class="tag tag-fact">事实记录</span></div>
+          <div class="metric-grid">
+            <div class="metric"><div class="metric-label">报告页数</div><div class="metric-value">30<small> 页</small></div><div class="metric-note">沿用原报告结构与版式</div></div>
+            <div class="metric"><div class="metric-label">更新图表</div><div class="metric-value">46<small> 个</small></div><div class="metric-note">缓存与内嵌数据源同步</div></div>
+            <div class="metric"><div class="metric-label">更新文本</div><div class="metric-value">22<small> 页</small></div><div class="metric-note">草稿确认后写入</div></div>
+            <div class="metric"><div class="metric-label">更新表格</div><div class="metric-value">2<small> 张</small></div><div class="metric-note">逐格更新并核验</div></div>
+          </div>
+          <div class="fact-strip"><span>综合回读：<strong>1,071 项 PASS</strong> · 内嵌 Excel：<strong>47/47 可打开</strong> · 图表编辑数据：<strong>46/46 可访问</strong></span><span>自动校验 ≠ 免除业务复核</span></div>
+        </section>
+
+        <section class="section" aria-labelledby="report-value">
+          <div class="section-heading"><span class="section-no">02 / VALUE</span><h3 id="report-value">人工聚焦判断，脚本负责重复操作</h3><span class="tag tag-estimate">提效为估算</span></div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <p class="eyebrow">Before / 传统方式</p>
+              <h4>逐页、逐图、逐项检查</h4>
+              <ul><li>手工查找对应 sheet 与图表</li><li>重复更新数据和留存批次</li><li>容易遗漏内嵌 Excel 数据源</li><li>检查覆盖范围依赖个人经验</li></ul>
+            </div>
+            <div class="compare-card after">
+              <p class="eyebrow">After / AI 技能辅助</p>
+              <h4>标准流水线 + 自动校验</h4>
+              <ul><li>自动盘点页面与对象映射</li><li>专用脚本批量更新数据</li><li>缓存、工作簿、公式同步</li><li>异常定位到页码和工作簿</li></ul>
+            </div>
+            <div class="compare-card estimate-card">
+              <p class="eyebrow">Estimated / 单次估算</p>
+              <div class="estimate-time">8h → 2h</div>
+              <p>一次完整更新，不含数据生产与等待时间</p>
+              <div class="estimate-delta">75%</div>
+              <p class="formula">节省约 6h<br>(8 − 2) ÷ 8 = 75%</p>
+              <p>非计时实测；正式申报可按实际记录替换。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="report-flow">
+          <div class="section-heading"><span class="section-no">03 / WORKFLOW</span><h3 id="report-flow">8 阶段技能流水线</h3><p>每一步都有输入、产物与验收条件</p></div>
+          <div class="flow">
+            <div class="flow-step"><b>00 / BASELINE</b><h4>定基准</h4><p>备份原 PPT、计算 SHA256，确认 T 月与双月窗口。</p></div>
+            <div class="flow-step"><b>01 / INSPECT</b><h4>盘点</h4><p>遍历页面、图表、文本框、表格与内嵌工作簿。</p></div>
+            <div class="flow-step"><b>02 / EXTRACT</b><h4>取数</h4><p>精确匹配 Excel sheet，缺失值保留为空。</p></div>
+            <div class="flow-step"><b>03 / CHARTS</b><h4>图表</h4><p>更新类别、数值、标签缓存并滚动留存批次。</p></div>
+            <div class="flow-step"><b>04 / SYNC</b><h4>数据源同步</h4><p>回写工作簿，同步公式区间、列名与计算列。</p></div>
+            <div class="flow-step"><b>05 / CONTENT</b><h4>文本与表格</h4><p>文字先出核对草稿，确认后写入；表格逐格更新。</p></div>
+            <div class="flow-step"><b>06 / VERIFY</b><h4>六道校验</h4><p>结构、回读、缓存、数据源、可编辑性与外观。</p></div>
+            <div class="flow-step"><b>07 / DELIVER</b><h4>交付</h4><p>成品 PPT、逐页更新明细、异常清单与校验结果。</p></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="report-demo">
+          <div class="section-heading"><span class="section-no">04 / DEMO</span><h3 id="report-demo">报告更新效果预览</h3><span class="tag tag-demo">模拟演示数据</span></div>
+          <div class="demo-banner"><p>以下以模拟指标重绘报告页面，仅展示图表、文字与时间窗口同步更新后的呈现方式，并非原 PPT 截图。</p><span class="mono" style="font-size:12px;">2026.05 — 2026.10</span></div>
+          <div class="slide-frame">
+            <div class="slide-top">
+              <div class="slide-title"><small>PART 02 · PRODUCT ANALYSIS</small><h4>用户活跃与留存趋势</h4></div>
+              <div class="slide-period">数据更新至 2026.10<br>单位：指数 / %</div>
+            </div>
+            <div class="slide-charts">
+              <div class="chart-card">
+                <h5>用户活跃指数</h5><p>单系列趋势 · 模拟数据</p>
+                <div class="chart-wrap">
+                  <svg class="chart" viewBox="0 0 480 235" role="img" aria-label="2026年5月至10月用户活跃指数模拟折线图">
+                    <line class="gridline" x1="42" y1="30" x2="458" y2="30"/><line class="gridline" x1="42" y1="85" x2="458" y2="85"/><line class="gridline" x1="42" y1="140" x2="458" y2="140"/><line class="axis" x1="42" y1="195" x2="458" y2="195"/>
+                    <text class="tick" x="8" y="34">140</text><text class="tick" x="8" y="89">120</text><text class="tick" x="8" y="144">100</text><text class="tick" x="19" y="199">80</text>
+                    <path class="area" d="M52 135 L132 107 L212 118 L292 74 L372 85 L448 52 L448 195 L52 195 Z"/>
+                    <polyline class="line" points="52,135 132,107 212,118 292,74 372,85 448,52"/>
+                    <line class="crosshair" x1="0" y1="26" x2="0" y2="195" visibility="hidden"/>
+                    <g class="point" data-label="2026年5月" data-value="102" data-x="52" tabindex="0" role="button" aria-label="2026年5月，活跃指数102，模拟数据"><circle class="hit" cx="52" cy="135" r="15"/><circle class="dot" cx="52" cy="135" r="4.5"/></g>
+                    <g class="point" data-label="2026年6月" data-value="112" data-x="132" tabindex="0" role="button" aria-label="2026年6月，活跃指数112，模拟数据"><circle class="hit" cx="132" cy="107" r="15"/><circle class="dot" cx="132" cy="107" r="4.5"/></g>
+                    <g class="point" data-label="2026年7月" data-value="108" data-x="212" tabindex="0" role="button" aria-label="2026年7月，活跃指数108，模拟数据"><circle class="hit" cx="212" cy="118" r="15"/><circle class="dot" cx="212" cy="118" r="4.5"/></g>
+                    <g class="point" data-label="2026年8月" data-value="124" data-x="292" tabindex="0" role="button" aria-label="2026年8月，活跃指数124，模拟数据"><circle class="hit" cx="292" cy="74" r="15"/><circle class="dot" cx="292" cy="74" r="4.5"/></g>
+                    <g class="point" data-label="2026年9月" data-value="120" data-x="372" tabindex="0" role="button" aria-label="2026年9月，活跃指数120，模拟数据"><circle class="hit" cx="372" cy="85" r="15"/><circle class="dot" cx="372" cy="85" r="4.5"/></g>
+                    <g class="point" data-label="2026年10月" data-value="132" data-x="448" tabindex="0" role="button" aria-label="2026年10月，活跃指数132，模拟数据"><circle class="hit" cx="448" cy="52" r="15"/><circle class="dot" cx="448" cy="52" r="4.5"/></g>
+                    <text x="44" y="220">5月</text><text x="124" y="220">6月</text><text x="204" y="220">7月</text><text x="284" y="220">8月</text><text x="364" y="220">9月</text><text x="433" y="220">10月</text>
+                  </svg>
+                  <div class="chart-tooltip" hidden role="status"></div>
+                </div>
+                <details class="data-table"><summary>查看模拟数据表</summary><div class="table-scroll"><table class="mini-table"><thead><tr><th>月份</th><th class="num">活跃指数</th></tr></thead><tbody><tr><td>2026-05</td><td class="num">102</td></tr><tr><td>2026-06</td><td class="num">112</td></tr><tr><td>2026-07</td><td class="num">108</td></tr><tr><td>2026-08</td><td class="num">124</td></tr><tr><td>2026-09</td><td class="num">120</td></tr><tr><td>2026-10</td><td class="num">132</td></tr></tbody></table></div></details>
+              </div>
+              <div class="chart-card">
+                <h5>新增用户次月留存率</h5><p>单系列对比 · 模拟数据</p>
+                <div class="chart-wrap">
+                  <svg class="chart" viewBox="0 0 480 235" role="img" aria-label="2026年5月至10月新增用户次月留存率模拟柱状图">
+                    <line class="gridline" x1="42" y1="30" x2="458" y2="30"/><line class="gridline" x1="42" y1="85" x2="458" y2="85"/><line class="gridline" x1="42" y1="140" x2="458" y2="140"/><line class="axis" x1="42" y1="195" x2="458" y2="195"/>
+                    <text class="tick" x="13" y="34">30%</text><text class="tick" x="13" y="89">20%</text><text class="tick" x="13" y="144">10%</text><text class="tick" x="24" y="199">0%</text>
+                    <g class="bar" data-label="2026年5月" data-value="16.8%" tabindex="0" role="button" aria-label="2026年5月，留存率16.8%，模拟数据"><path class="bar-mark" d="M55 102.4 Q55 98.4 59 98.4 H75 Q79 98.4 79 102.4 V195 H55 Z"/><rect class="hit" x="45" y="88" width="44" height="117"/></g>
+                    <g class="bar" data-label="2026年6月" data-value="18.2%" tabindex="0" role="button" aria-label="2026年6月，留存率18.2%，模拟数据"><path class="bar-mark" d="M124 98.7 Q124 94.7 128 94.7 H144 Q148 94.7 148 98.7 V195 H124 Z"/><rect class="hit" x="114" y="84" width="44" height="121"/></g>
+                    <g class="bar" data-label="2026年7月" data-value="17.6%" tabindex="0" role="button" aria-label="2026年7月，留存率17.6%，模拟数据"><path class="bar-mark" d="M193 102 Q193 98 197 98 H213 Q217 98 217 102 V195 H193 Z"/><rect class="hit" x="183" y="88" width="44" height="117"/></g>
+                    <g class="bar" data-label="2026年8月" data-value="21.4%" tabindex="0" role="button" aria-label="2026年8月，留存率21.4%，模拟数据"><path class="bar-mark" d="M262 77.1 Q262 73.1 266 73.1 H282 Q286 73.1 286 77.1 V195 H262 Z"/><rect class="hit" x="252" y="63" width="44" height="142"/></g>
+                    <g class="bar" data-label="2026年9月" data-value="22.1%" tabindex="0" role="button" aria-label="2026年9月，留存率22.1%，模拟数据"><path class="bar-mark" d="M331 73.3 Q331 69.3 335 69.3 H351 Q355 69.3 355 73.3 V195 H331 Z"/><rect class="hit" x="321" y="59" width="44" height="146"/></g>
+                    <g class="bar" data-label="2026年10月" data-value="23.5%" tabindex="0" role="button" aria-label="2026年10月，留存率23.5%，模拟数据"><path class="bar-mark" d="M400 65.6 Q400 61.6 404 61.6 H420 Q424 61.6 424 65.6 V195 H400 Z"/><rect class="hit" x="390" y="51" width="44" height="154"/></g>
+                    <text x="52" y="220">5月</text><text x="121" y="220">6月</text><text x="190" y="220">7月</text><text x="259" y="220">8月</text><text x="328" y="220">9月</text><text x="397" y="220">10月</text>
+                  </svg>
+                  <div class="chart-tooltip" hidden role="status"></div>
+                </div>
+                <details class="data-table"><summary>查看模拟数据表</summary><div class="table-scroll"><table class="mini-table"><thead><tr><th>月份</th><th class="num">次月留存率</th></tr></thead><tbody><tr><td>2026-05</td><td class="num">16.8%</td></tr><tr><td>2026-06</td><td class="num">18.2%</td></tr><tr><td>2026-07</td><td class="num">17.6%</td></tr><tr><td>2026-08</td><td class="num">21.4%</td></tr><tr><td>2026-09</td><td class="num">22.1%</td></tr><tr><td>2026-10</td><td class="num">23.5%</td></tr></tbody></table></div></details>
+              </div>
+            </div>
+            <div class="slide-insight">
+              <strong>分析结论（模拟）</strong>
+              <p>活跃指数在 9 月小幅回落后，于 10 月回升至 132，较 5 月增加 30 点。</p>
+              <p>次月留存率升至 23.5%，较 5 月增加 6.7pp；文字与图表使用同一套模拟数据。</p>
+            </div>
+            <p class="slide-footnote">注：本页全部数值与结论仅用于展示报告更新效果，不构成实际业务判断。</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="report-quality">
+          <div class="section-heading"><span class="section-no">05 / QUALITY</span><h3 id="report-quality">不是“改完了”，而是“验证后交付”</h3><span class="tag tag-fact">真实校验机制</span></div>
+          <div class="quality-table table-scroll">
+            <table>
+              <thead><tr><th>校验层</th><th>检查内容</th><th>通过标准</th><th>历史证据</th></tr></thead>
+              <tbody>
+                <tr><td>01 · OOXML 结构</td><td>ZIP、XML 与关系目标</td><td>0 错误</td><td class="pass">已纳入交付</td></tr>
+                <tr><td>02 · 成品回读</td><td>页数、图表数、文本框数</td><td>与原文件一致</td><td class="pass">1,071 项 PASS</td></tr>
+                <tr><td>03 · 图表缓存</td><td>类别、数值、系列、标签</td><td>与更新计划 0 差异</td><td class="pass">试点 51 项 0 差异</td></tr>
+                <tr><td>04 · 数据源一致</td><td>内嵌 Excel 与图表缓存</td><td>值 0 差异</td><td class="pass">47/47 可打开</td></tr>
+                <tr><td>05 · 可编辑性</td><td>PowerPoint 图表编辑数据</td><td>全部可访问</td><td class="pass">46/46 可访问</td></tr>
+                <tr><td>06 · 外观不变</td><td>关键页渲染像素对比</td><td>像素差异 = 0</td><td class="pass">关键页已验证</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="report-apply">
+          <div class="section-heading"><span class="section-no">06 / APPLY</span><h3 id="report-apply">标准应用步骤</h3><p>用户操作与 AI 后台流水线分离</p></div>
+          <div class="steps">
+            <div class="step"><h4>准备输入</h4><p>上一期 PPT、本期 Excel 与特殊口径；关闭 Office 文件。</p></div>
+            <div class="step"><h4>发起任务</h4><p>说明更新双月报，提供文件路径与报告期。</p></div>
+            <div class="step"><h4>确认基准</h4><p>核对 T 月、更新范围、跳过页与缺失数据。</p></div>
+            <div class="step"><h4>确认文字</h4><p>检查红字结论及“指标—数值—来源”核对表。</p></div>
+            <div class="step"><h4>自动处理</h4><p>AI 执行图表、留存、工作簿、文本表格和六道校验。</p></div>
+            <div class="step"><h4>人工验收</h4><p>复核关键页面、业务结论与异常项，接收成品和明细。</p></div>
+          </div>
+          <a class="doc-link" href="2026-12-15_案例一_双月报PPT智能更新.md">查看案例一完整搭建文档 ↗</a>
+        </section>
+      </article>
+
+      <!-- 案例二 -->
+      <article class="case-panel" id="case-sql" role="tabpanel" aria-labelledby="tab-sql" hidden>
+        <header class="panel-head">
+          <div class="panel-no">02</div>
+          <div>
+            <p class="eyebrow">Analytics engineering / Knowledge grounded SQL</p>
+            <h2>中文需求转 Hive SQL</h2>
+            <p>把表结构、产品维表、指标口径与历史踩坑组织成固定知识库，AI 负责查找、转译和生成初稿，人负责口径决策、BI 执行与结果验收。</p>
+          </div>
+          <span class="tag tag-fact">真实需求与 SQL 节选</span>
+        </header>
+
+        <section class="section" aria-labelledby="sql-assets">
+          <div class="section-heading"><span class="section-no">01 / ASSETS</span><h3 id="sql-assets">不是一段提示词，而是一套知识系统</h3><span class="tag tag-fact">事实记录</span></div>
+          <div class="metric-grid">
+            <div class="metric"><div class="metric-label">主规则手册</div><div class="metric-value">10<small> 章</small></div><div class="metric-note">选表、分区、指标、模板与复盘</div></div>
+            <div class="metric"><div class="metric-label">核心知识物料</div><div class="metric-value">4<small> 类</small></div><div class="metric-note">主规则、字段、维表、专项规范</div></div>
+            <div class="metric"><div class="metric-label">标准需求槽位</div><div class="metric-value">7<small> 项</small></div><div class="metric-note">目标、产品、时间、维度等</div></div>
+            <div class="metric"><div class="metric-label">交付前自检</div><div class="metric-value">5<small> 项</small></div><div class="metric-note">产品、粒度、合并、别名、过滤</div></div>
+          </div>
+          <div class="fact-strip"><span>固定背景无需每次重写，只修改“本次需求”；新口径与踩坑持续回写。</span><span>AI 初稿 → 自检 → BI 执行复核</span></div>
+        </section>
+
+        <section class="section" aria-labelledby="sql-flow">
+          <div class="section-heading"><span class="section-no">02 / WORKFLOW</span><h3 id="sql-flow">从中文需求到可复核 SQL</h3><p>先确认口径，再生成代码</p></div>
+          <div class="flow">
+            <div class="flow-step"><b>01 / REQUEST</b><h4>填写需求</h4><p>目标、会员类型、产品、时间、维度、指标与特殊要求。</p></div>
+            <div class="flow-step"><b>02 / MAPPING</b><h4>查询维表</h4><p>确认产品是否入维，以及按产品名还是合同 ID 圈选。</p></div>
+            <div class="flow-step"><b>03 / RULES</b><h4>选表与扫规则</h4><p>确定 DWD/ODS，检查分区、tags、固定过滤与字段差异。</p></div>
+            <div class="flow-step"><b>04 / GENERATE</b><h4>AI 生成</h4><p>输出完整 SQL、分区与口径说明；歧义先确认。</p></div>
+            <div class="flow-step"><b>05 / REVIEW</b><h4>五项自检</h4><p>检查产品、规格、合并、别名与关键过滤。</p></div>
+            <div class="flow-step"><b>06 / BI</b><h4>执行复核</h4><p>用户在授权 BI 执行，检查结果与异常波动。</p></div>
+            <div class="flow-step"><b>07 / LEARN</b><h4>复盘回写</h4><p>新口径和纠错形成带日期规则，供下次复用。</p></div>
+            <div class="flow-step"><b>08 / SYNC</b><h4>维表同步</h4><p>通过专项技能更新产品映射，避免知识过期。</p></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="sql-demo">
+          <div class="section-heading"><span class="section-no">03 / DEMO</span><h3 id="sql-demo">真实历史需求 → SQL 关键逻辑</h3><span class="tag tag-fact">需求与代码来自历史记录</span></div>
+          <div class="sql-workbench">
+            <div class="request-card">
+              <span class="tag tag-fact">真实历史需求</span>
+              <blockquote>“26 年累计新增（剔除 1 小时退订）在 26 年的总退订数。”</blockquote>
+              <dl>
+                <dt>统计对象</dt><dd>当年新增且剔除 1 小时退订的订购记录</dd>
+                <dt>统计结果</dt><dd>这些记录在当年发生的退订人数</dd>
+                <dt>数据层</dt><dd>联合会员 DWD 明细表</dd>
+                <dt>时间分区</dt><dd>历史示例为 2026 年 1—4 月月末分区</dd>
+                <dt>展示维度</dt><dd>按日期汇总</dd>
+                <dt>特殊处理</dt><dd>主产品、剔除补订、部分业务合并</dd>
+              </dl>
+              <span class="source">SOURCE<br>D:/AI-workspace/SQL辅写/需求转SQL.md:315-363</span>
+            </div>
+            <div class="code-card">
+              <div class="code-head"><span>HIVE SQL · 关键逻辑节选</span><button class="copy-btn" id="copySqlBtn" type="button">复制节选</button></div>
+              <pre><code id="sql-code">with t1 as (
+    select subscriptionid
+    from dw.dwd_right_package_metrics_detail
+    where date in ('20260131','20260228',
+                   '20260331','20260430')
+      and productname in (/* 完整产品清单见源文件 */)
+      and productlevel = 'pare'
+      and nvl(right_reduction,0) not rlike '^2\\||,2\\|'
+      and array_contains(tags,'当月新增')
+      and !array_contains(tags,'当月1小时退订')
+),
+t2 as (
+    select
+        date,
+        case
+            when productname in ('爱奇艺优选')
+                then '爱奇艺会员'
+            when productname in (
+                '微博联创会员基础版','微博联创会员升级版'
+            ) then '微博会员'
+            else productname
+        end as productname,
+        count(distinct telephonenum) as tuiding
+    from dw.dwd_right_package_metrics_detail
+    join t1 using(subscriptionid)
+    where date in ('20260131','20260228',
+                   '20260331','20260430')
+      and productname in (/* 与 t1 保持同一范围 */)
+      and productlevel = 'pare'
+      and nvl(right_reduction,0) not rlike '^2\\||,2\\|'
+      and array_contains(tags,'当月退订')
+    group by 1,2
+)
+select date, sum(tuiding) as tuiding
+from t2
+group by 1
+order by 1;</code></pre>
+              <p class="code-note">说明：长产品清单以注释省略，本节选不是直接执行版；完整 SQL 以源文件为准。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="sql-result">
+          <div class="section-heading"><span class="section-no">04 / RESULT</span><h3 id="sql-result">查询结果阅读方式</h3><span class="tag tag-demo">模拟演示数据</span></div>
+          <div class="result-head"><h4>按日期汇总退订人数</h4><p>仅演示返回字段与结果表形式，未在 BI 执行，不代表真实业务结果。</p></div>
+          <div class="result-table table-scroll">
+            <table>
+              <thead><tr><th>date / 日期分区</th><th class="num">tuiding / 退订人数（模拟）</th><th>结果说明</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">20260131</td><td class="num">1,260</td><td>目标新增人群中，1 月命中退订口径的人数</td></tr>
+                <tr><td class="mono">20260228</td><td class="num">1,580</td><td>同一人群范围，2 月退订人数</td></tr>
+                <tr><td class="mono">20260331</td><td class="num">1,425</td><td>同一人群范围，3 月退订人数</td></tr>
+                <tr><td class="mono">20260430</td><td class="num">1,740</td><td>同一人群范围，4 月退订人数</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="result-note">正式使用时，月末分区应按实际统计期扩展；结果需核对时间覆盖、产品范围、去重逻辑与异常波动。</p>
+        </section>
+
+        <section class="section" aria-labelledby="sql-quality">
+          <div class="section-heading"><span class="section-no">05 / QUALITY</span><h3 id="sql-quality">五项自检，把口径风险挡在执行前</h3><span class="tag tag-fact">已固化为规则</span></div>
+          <div class="checklist">
+            <div class="check-item"><b>CHECK / 01</b><h4>产品真实性</h4><p>IN 列表中的 DW 产品名均能在维表中找到。</p></div>
+            <div class="check-item"><b>CHECK / 02</b><h4>产品粒度</h4><p>识别跨产品类型的同名业务，必要时按规格拆分。</p></div>
+            <div class="check-item"><b>CHECK / 03</b><h4>合并完整性</h4><p>A=B+C 等合并要求完整圈选并正确映射。</p></div>
+            <div class="check-item"><b>CHECK / 04</b><h4>字段别名</h4><p>统一英文或拼音，避免报表工具列名乱码。</p></div>
+            <div class="check-item"><b>CHECK / 05</b><h4>关键过滤</h4><p>主产品、补订与 tags 按会员类型和指标配置。</p></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="sql-value">
+          <div class="section-heading"><span class="section-no">06 / VALUE</span><h3 id="sql-value">一次复杂取数需求的提效测算</h3><span class="tag tag-estimate">估算 · 非实测</span></div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <p class="eyebrow">Before / 传统方式</p>
+              <h4>约 40 分钟</h4>
+              <ul><li>重复查表、字段与产品清单</li><li>手工拼接分区和 tags</li><li>检查合并与去重逻辑</li><li>单独整理口径说明</li></ul>
+            </div>
+            <div class="compare-card after">
+              <p class="eyebrow">After / AI 知识库辅助</p>
+              <h4>约 10 分钟</h4>
+              <ul><li>按七个槽位填写需求</li><li>确认歧义和口径</li><li>按五项清单检查 SQL</li><li>复制到 BI 执行并复核</li></ul>
+            </div>
+            <div class="compare-card estimate-card">
+              <p class="eyebrow">Estimated / 单次估算</p>
+              <div class="estimate-time">40min → 10min</div>
+              <p>不含 BI 执行与排队时间</p>
+              <div class="estimate-delta">75%</div>
+              <p class="formula">节省约 30min<br>(40 − 10) ÷ 40 = 75%</p>
+              <p>不据此推算年度总工时或财务收益。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="sql-apply">
+          <div class="section-heading"><span class="section-no">07 / APPLY</span><h3 id="sql-apply">标准应用步骤</h3><p>效率与质量控制并行</p></div>
+          <div class="steps">
+            <div class="step"><h4>描述需求</h4><p>按七个槽位补齐目标、产品、时间、维度与指标。</p></div>
+            <div class="step"><h4>确认映射</h4><p>查询产品维表，选择 DWD/ODS 与筛选粒度。</p></div>
+            <div class="step"><h4>生成初稿</h4><p>AI 按规则输出 Hive SQL、口径说明与待确认项。</p></div>
+            <div class="step"><h4>五项自检</h4><p>核对产品、规格、合并、别名和关键过滤。</p></div>
+            <div class="step"><h4>BI 执行验收</h4><p>在授权环境执行，检查时间覆盖、数据量与异常值。</p></div>
+            <div class="step"><h4>复盘回写</h4><p>新口径与踩坑带日期沉淀，同步更新维表。</p></div>
+          </div>
+          <a class="doc-link" href="2026-12-15_案例二_SQL智能辅写.md">查看案例二完整搭建文档 ↗</a>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div><strong>2026 年度 AI 提效案例集</strong><br>案例文档与展示页 · 2026.12.15</div>
+      <div>事实记录 / 模拟演示 / 提效估算已分别标识<br>本页为单文件离线版本，无外部数据请求</div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('.case-panel'));
+      const expandBtn = document.getElementById('expandBtn');
+      let activeCase = location.hash === '#case-sql' ? 'case-sql' : 'case-report';
+      let expanded = false;
+
+      function renderCases(scroll = false) {
+        tabs.forEach(tab => {
+          const selected = tab.dataset.case === activeCase;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = !expanded && panel.id !== activeCase; });
+        expandBtn.textContent = expanded ? '收起为单案例' : '展开全部';
+        expandBtn.setAttribute('aria-pressed', String(expanded));
+        if (scroll) document.getElementById(activeCase).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function selectCase(id, scroll = false) {
+        activeCase = id;
+        expanded = false;
+        history.replaceState(null, '', '#' + id);
+        renderCases(scroll);
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectCase(tab.dataset.case, true));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          tabs[next].focus();
+          selectCase(tabs[next].dataset.case, false);
+        });
+      });
+
+      expandBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        renderCases(false);
+      });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      renderCases(false);
+
+      function positionTooltip(wrap, target) {
+        const tooltip = wrap.querySelector('.chart-tooltip');
+        const targetRect = target.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+        const x = Math.max(72, Math.min(wrapRect.width - 72, targetRect.left - wrapRect.left + targetRect.width / 2));
+        const y = Math.max(58, targetRect.top - wrapRect.top + 4);
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      }
+
+      function showChartTip(mark) {
+        const wrap = mark.closest('.chart-wrap');
+        const tooltip = wrap.querySelector('.chart-tooltip');
+        tooltip.replaceChildren();
+        const value = document.createElement('strong');
+        value.textContent = mark.dataset.value;
+        const label = document.createElement('span');
+        label.textContent = mark.dataset.label + ' · 模拟数据';
+        tooltip.append(value, label);
+        tooltip.hidden = false;
+        positionTooltip(wrap, mark);
+        if (mark.classList.contains('point')) {
+          const crosshair = wrap.querySelector('.crosshair');
+          crosshair.setAttribute('x1', mark.dataset.x);
+          crosshair.setAttribute('x2', mark.dataset.x);
+          crosshair.setAttribute('visibility', 'visible');
+        }
+      }
+
+      function hideChartTip(mark) {
+        const wrap = mark.closest('.chart-wrap');
+        wrap.querySelector('.chart-tooltip').hidden = true;
+        const crosshair = wrap.querySelector('.crosshair');
+        if (crosshair) crosshair.setAttribute('visibility', 'hidden');
+      }
+
+      document.querySelectorAll('.point, .bar').forEach(mark => {
+        mark.addEventListener('pointerenter', () => showChartTip(mark));
+        mark.addEventListener('pointerleave', () => hideChartTip(mark));
+        mark.addEventListener('focus', () => showChartTip(mark));
+        mark.addEventListener('blur', () => hideChartTip(mark));
+      });
+
+      const copyBtn = document.getElementById('copySqlBtn');
+      copyBtn.addEventListener('click', async () => {
+        const text = document.getElementById('sql-code').textContent;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            const copied = document.execCommand('copy');
+            area.remove();
+            if (!copied) throw new Error('copy unavailable');
+          }
+          copyBtn.textContent = '已复制节选';
+        } catch (error) {
+          copyBtn.textContent = '请手动选择复制';
+        }
+        setTimeout(() => { copyBtn.textContent = '复制节选'; }, 2200);
+      });
+    })();
+  </script>
+</body>
+</html>
